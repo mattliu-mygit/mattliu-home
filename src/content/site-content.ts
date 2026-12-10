@@ -23,6 +23,7 @@ export type Project = {
   technologies: readonly string[];
   repositoryUrl?: string;
   linkLabel?: string;
+  extraLinks?: readonly PublicLink[];
   artifact?: ArtifactType;
   previewImage?: string;
   previewAlt?: string;
@@ -226,6 +227,14 @@ const optionalText = (value: unknown, path: string) =>
 const optionalHttpsUrl = (value: unknown, path: string) =>
   value === undefined ? undefined : httpsUrl(value, path);
 
+const publicLink = (value: unknown, path: string): PublicLink => {
+  const link = record(value, path);
+  return {
+    label: text(link.label, `${path}.label`),
+    url: httpsUrl(link.url, `${path}.url`),
+  };
+};
+
 const optionalPreviewImage = (value: unknown, path: string) => {
   if (value === undefined) return undefined;
   const candidate = text(value, path);
@@ -270,13 +279,9 @@ export function validateSiteContent(value: unknown): SiteContent {
   }
 
   const rawPerson = record(root.person, "person");
-  const links = array(rawPerson.links, "person.links").map((value, index) => {
-    const link = record(value, `person.links[${index}]`);
-    return {
-      label: text(link.label, `person.links[${index}].label`),
-      url: httpsUrl(link.url, `person.links[${index}].url`),
-    };
-  });
+  const links = array(rawPerson.links, "person.links").map((value, index) =>
+    publicLink(value, `person.links[${index}]`),
+  );
 
   const destinations = array(root.destinations, "destinations").map(
     (value, index) => {
@@ -406,6 +411,13 @@ export function validateSiteContent(value: unknown): SiteContent {
         project.linkLabel,
         `projects[${index}].linkLabel`,
       ),
+      extraLinks:
+        project.extraLinks === undefined
+          ? undefined
+          : array(project.extraLinks, `projects[${index}].extraLinks`).map(
+              (value, linkIndex) =>
+                publicLink(value, `projects[${index}].extraLinks[${linkIndex}]`),
+            ),
       artifact,
       previewImage,
       previewAlt,

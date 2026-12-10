@@ -219,6 +219,7 @@ export function renderPortfolioJson(content: SiteContent): string {
         contribution: project.contribution,
         technologies: project.technologies,
         ...(project.repositoryUrl ? { url: project.repositoryUrl } : {}),
+        ...(project.extraLinks ? { links: project.extraLinks } : {}),
         ...(project.previewImage &&
         project.previewAlt &&
         project.previewSourceUrl

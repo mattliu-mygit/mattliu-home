@@ -43,7 +43,10 @@
       "label": "Projects",
       "position": [77, 48],
       "connections": [
-        ["monopole", "weave-agent-adapter"],
+        ["golem", "ditto"],
+        ["ditto", "prompting-time"],
+        ["prompting-time", "whooper"],
+        ["whooper", "weave-agent-adapter"],
         ["weave-agent-adapter", "llm-as-a-judge"],
         ["llm-as-a-judge", "model-customization-assistant"],
         ["model-customization-assistant", "ucredit"],
@@ -108,23 +111,96 @@
   ],
   "projects": [
     {
-      "slug": "monopole",
-      "title": "Monopole",
+      "slug": "golem",
+      "title": "Golem",
       "year": 2026,
       "displayYear": "Now",
-      "question": "Can agents learn from completed work?",
-      "description": "A local evaluation workspace for reviewing completed agent runs and turning evidence into better future behavior.",
+      "question": "Did that change actually make the agent better?",
+      "description": "Hill-climbing for agent skills and judges, with real experiments. You state a goal in a chat; an agent plans the experiment, runs it, and scores every arm, and Golem ranks the results on a leaderboard with 95% ranges and switchable metrics. Underneath, it evaluates agent sessions in layers, from deterministic signals to model judges, and runs as a Prompting Time plugin.",
       "contribution": "Product direction, evaluation design, and implementation",
-      "technologies": ["Python", "Agent evaluation", "Weave"],
-      "repositoryUrl": "https://github.com/mattliu-mygit/Monopole",
+      "technologies": ["Rust", "Agent evaluation", "Experiment design"],
+      "repositoryUrl": "https://github.com/mattliu-mygit/Golem",
       "linkLabel": "View source",
-      "previewImage": "/project-previews/monopole.png",
-      "previewAlt": "Monopole evaluation dashboard showing real aggregate run metrics.",
-      "previewSourceUrl": "https://github.com/mattliu-mygit/Monopole",
-      "position": [89, 16],
+      "extraLinks": [
+        {
+          "label": "Agent skills",
+          "url": "https://github.com/mattliu-mygit/skills"
+        },
+        {
+          "label": "Experiment-Ditto",
+          "url": "https://github.com/mattliu-mygit/Experiment-Ditto"
+        }
+      ],
+      "previewImage": "/project-previews/golem.jpg",
+      "previewAlt": "Golem hill-climb result on sample data: judges ranked best first under a metric picker, each with a 95% range.",
+      "previewSourceUrl": "https://github.com/mattliu-mygit/Golem",
+      "position": [70, 18],
       "depth": 1.08,
       "tone": "violet",
       "prominence": 3
+    },
+    {
+      "slug": "ditto",
+      "title": "Ditto",
+      "year": 2026,
+      "displayYear": "2026",
+      "question": "What should an agent’s work look like on screen?",
+      "description": "Solid 2 components for apps that show agents’ work, on npm as solid-ditto: core controls, a chat whose composer can steer the running turn or queue the next message, and charts that agents describe in JSON for the page to draw. Components only; the app keeps its own state and backend.",
+      "contribution": "Component design and implementation",
+      "technologies": ["Solid 2", "TypeScript", "Accessible UI"],
+      "repositoryUrl": "https://github.com/mattliu-mygit/solid-ditto",
+      "linkLabel": "View source",
+      "extraLinks": [
+        {
+          "label": "npm",
+          "url": "https://www.npmjs.com/package/solid-ditto"
+        }
+      ],
+      "previewImage": "/project-previews/ditto.jpg",
+      "previewAlt": "Ditto chat on sample data: a permission prompt, a streaming reply, and a queued message beside the steer and queue controls.",
+      "previewSourceUrl": "https://github.com/mattliu-mygit/solid-ditto",
+      "position": [44, 26],
+      "depth": 0.95,
+      "tone": "cool",
+      "prominence": 2
+    },
+    {
+      "slug": "prompting-time",
+      "title": "Prompting Time",
+      "year": 2026,
+      "displayYear": "2026",
+      "question": "Can one place hold every coding agent’s conversations?",
+      "description": "A local-first macOS command center for Codex, Claude Code, and Devin conversations. It keeps one timeline, routing, approvals, and a Needs you inbox across agents while each CLI keeps its own sign-in and sessions, and plugins such as Golem and Whooper add their own pages and actions.",
+      "contribution": "Product design and implementation",
+      "technologies": ["Rust", "Tauri", "Solid 2"],
+      "repositoryUrl": "https://github.com/mattliu-mygit/prompting-time",
+      "linkLabel": "View source",
+      "previewImage": "/project-previews/prompting-time.jpg",
+      "previewAlt": "Prompting Time on sample data: a Codex reply with a code block and a table of checks, above the composer's model and context controls.",
+      "previewSourceUrl": "https://github.com/mattliu-mygit/prompting-time",
+      "position": [61, 35],
+      "depth": 1.04,
+      "tone": "warm",
+      "prominence": 2
+    },
+    {
+      "slug": "whooper",
+      "title": "Whooper",
+      "year": 2026,
+      "displayYear": "2026",
+      "question": "What would a careful reviewer say about this PR?",
+      "description": "A PR review agent that finds the pull requests waiting on one reviewer, reviews each in its own sandboxed run, and drafts the comments it would post, with a walkthrough of what changed and where to look first. Its agents hold no GitHub login, and nothing is posted until the reviewer picks the findings.",
+      "contribution": "Product design and implementation",
+      "technologies": ["Rust", "Code review", "Coding agents"],
+      "repositoryUrl": "https://github.com/mattliu-mygit/whooper",
+      "linkLabel": "View source",
+      "previewImage": "/project-previews/whooper.jpg",
+      "previewAlt": "Whooper review walkthrough on sample data: a verdict, a plain summary of the PR, a before-and-after table, and its design decisions.",
+      "previewSourceUrl": "https://github.com/mattliu-mygit/whooper",
+      "position": [30, 43],
+      "depth": 0.93,
+      "tone": "neutral",
+      "prominence": 2
     },
     {
       "slug": "weave-agent-adapter",
@@ -140,7 +216,7 @@
       "previewImage": "/project-previews/weave-agent-adapter.jpg",
       "previewAlt": "A real Weave trace tree showing model and tool spans captured from an agent session.",
       "previewSourceUrl": "https://github.com/mattliu-mygit/Weave-Agent-Adapter",
-      "position": [71, 34],
+      "position": [54, 52],
       "depth": 0.92,
       "tone": "cool",
       "prominence": 3
@@ -155,7 +231,7 @@
       "contribution": "Evaluation UX, judging architecture, and implementation",
       "technologies": ["LLM evaluation", "Weave", "Evidence design"],
       "artifact": "judge",
-      "position": [51, 64],
+      "position": [34, 61],
       "depth": 1.03,
       "tone": "violet",
       "prominence": 2
@@ -174,7 +250,7 @@
       "previewImage": "/project-previews/model-customization-assistant.png",
       "previewAlt": "Official AWS launch screenshot of the SageMaker Model Customization Assistant in Kiro.",
       "previewSourceUrl": "https://aws.amazon.com/blogs/machine-learning/agent-guided-workflows-to-accelerate-model-customization-in-amazon-sagemaker-ai/",
-      "position": [31, 43],
+      "position": [49, 70],
       "depth": 0.97,
       "tone": "cool",
       "prominence": 2
@@ -193,7 +269,7 @@
       "previewImage": "/project-previews/ucredit.png",
       "previewAlt": "UCredit landing page showing a real multi-year academic planning interface.",
       "previewSourceUrl": "https://github.com/uCredit-Dev/ucredit_frontend_typescript",
-      "position": [13, 72],
+      "position": [22, 79],
       "depth": 1.06,
       "tone": "warm",
       "prominence": 1
@@ -258,7 +334,7 @@
       "slug": "builder",
       "text": "Builder tinkering...",
       "shortLabel": "Builder",
-      "position": [29, 88],
+      "position": [47, 90],
       "depth": 0.99,
       "tone": "warm",
       "prominence": 2

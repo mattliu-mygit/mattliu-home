@@ -45,9 +45,9 @@ describe("story navigation", () => {
     expect(
       storyBeatForLocation({
         view: "projects",
-        projectSlug: "monopole",
+        projectSlug: "golem",
       }),
-    ).toBe("projects/monopole");
+    ).toBe("projects/golem");
     expect(storyBeatForLocation({ view: "quotes" })).toBe("quotes");
     expect(
       storyBeatForLocation({
@@ -114,9 +114,9 @@ describe("story navigation", () => {
       },
       {
         label: "Quotes",
-        position: markPosition(15),
+        position: markPosition(18),
       },
-      { label: "Fin", position: markPosition(20) },
+      { label: "Fin", position: markPosition(23) },
     ]);
   });
 

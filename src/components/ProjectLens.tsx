@@ -61,14 +61,27 @@ export function ProjectLens({ project, onClose }: ProjectLensProps) {
               <li key={technology}>{technology}</li>
             ))}
           </ul>
-          {project.repositoryUrl ? (
-            <ExternalLink
-              className="project-lens__link"
-              href={project.repositoryUrl}
-            >
-              {project.linkLabel ?? "View source"}{" "}
-              <span aria-hidden="true">↗</span>
-            </ExternalLink>
+          {project.repositoryUrl || project.extraLinks?.length ? (
+            <div className="project-lens__links">
+              {project.repositoryUrl ? (
+                <ExternalLink
+                  className="project-lens__link"
+                  href={project.repositoryUrl}
+                >
+                  {project.linkLabel ?? "View source"}{" "}
+                  <span aria-hidden="true">↗</span>
+                </ExternalLink>
+              ) : null}
+              {project.extraLinks?.map((link) => (
+                <ExternalLink
+                  className="project-lens__link project-lens__link--extra"
+                  href={link.url}
+                  key={link.url}
+                >
+                  {link.label} <span aria-hidden="true">↗</span>
+                </ExternalLink>
+              ))}
+            </div>
           ) : null}
         </div>
 

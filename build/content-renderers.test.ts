@@ -53,10 +53,10 @@ describe("content renderers", () => {
       "https://github.com/mattliu-mygit",
       "https://www.linkedin.com/in/mattliuhew/",
     ]);
-    expect(structuredData.hasPart).toHaveLength(5);
+    expect(structuredData.hasPart).toHaveLength(8);
     expect(structuredData.hasPart[0]).toMatchObject({
-      name: "Monopole",
-      image: "https://mliu.vercel.app/project-previews/monopole.png",
+      name: "Golem",
+      image: "https://mliu.vercel.app/project-previews/golem.jpg",
     });
   });
 
@@ -103,7 +103,7 @@ describe("content renderers", () => {
       "https://mliu.vercel.app/",
     );
     expect(portfolio.person.email).toBe("mattliujhu@gmail.com");
-    expect(portfolio.projects).toHaveLength(5);
+    expect(portfolio.projects).toHaveLength(8);
     expect(portfolio.path).toEqual([
       expect.objectContaining({
         slug: "johns-hopkins",
@@ -119,13 +119,26 @@ describe("content renderers", () => {
     expect(portfolio.projects[0]).not.toHaveProperty("artifact");
     expect(portfolio.projects[0]).not.toHaveProperty("linkLabel");
     expect(portfolio.projects[0]).toMatchObject({
-      slug: "monopole",
+      slug: "golem",
       preview: {
-        image: "https://mliu.vercel.app/project-previews/monopole.png",
-        alt: "Monopole evaluation dashboard showing real aggregate run metrics.",
-        sourceUrl: "https://github.com/mattliu-mygit/Monopole",
+        image: "https://mliu.vercel.app/project-previews/golem.jpg",
+        alt: "Golem hill-climb result on sample data: judges ranked best first under a metric picker, each with a 95% range.",
+        sourceUrl: "https://github.com/mattliu-mygit/Golem",
       },
+      links: [
+        { label: "Agent skills", url: "https://github.com/mattliu-mygit/skills" },
+        {
+          label: "Experiment-Ditto",
+          url: "https://github.com/mattliu-mygit/Experiment-Ditto",
+        },
+      ],
     });
+    expect(portfolio.projects[1]).toMatchObject({
+      slug: "ditto",
+      url: "https://github.com/mattliu-mygit/solid-ditto",
+      links: [{ label: "npm", url: "https://www.npmjs.com/package/solid-ditto" }],
+    });
+    expect(portfolio.projects[4]).not.toHaveProperty("links");
     expect(
       portfolio.quotes.find(
         (quote: { slug: string }) => quote.slug === "failure-to-failure",

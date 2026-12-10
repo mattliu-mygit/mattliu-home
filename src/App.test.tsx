@@ -43,7 +43,7 @@ describe("personal universe", () => {
     ).toBeVisible();
     expect(
       screen.getByRole("button", {
-        name: "Open Projects with Monopole selected",
+        name: "Open Projects with Golem selected",
       }),
     ).toBeVisible();
     const quoteStar = screen.getByRole("button", {
@@ -171,7 +171,7 @@ describe("personal universe", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Open Projects with Monopole selected",
+        name: "Open Projects with Golem selected",
       }),
     );
     await user.click(
@@ -193,14 +193,14 @@ describe("personal universe", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Open Monopole" }));
+    await user.click(screen.getByRole("button", { name: "Open Golem" }));
 
     expect(window.location.hash).toBe("#projects");
     expect(
       screen.getByRole("region", { name: "Portfolio story" }),
-    ).toHaveAttribute("data-active-beat", "projects/monopole");
+    ).toHaveAttribute("data-active-beat", "projects/golem");
     expect(
-      screen.getByRole("button", { name: "Explore Monopole" }),
+      screen.getByRole("button", { name: "Explore Golem" }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
@@ -211,7 +211,7 @@ describe("personal universe", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Open Projects with Monopole selected",
+        name: "Open Projects with Golem selected",
       }),
     );
 
@@ -221,7 +221,7 @@ describe("personal universe", () => {
       "--camera-origin-y": "48%",
     });
     const selected = screen.getByRole("button", {
-      name: "Explore Monopole",
+      name: "Explore Golem",
     });
     expect(selected).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -229,8 +229,8 @@ describe("personal universe", () => {
     fireEvent.transitionEnd(screen.getByTestId("constellation-world"), {
       propertyName: "transform",
     });
-    expect(window.location.hash).toBe("#projects/monopole");
-    expect(screen.getByRole("dialog", { name: "Monopole" })).toBeVisible();
+    expect(window.location.hash).toBe("#projects/golem");
+    expect(screen.getByRole("dialog", { name: "Golem" })).toBeVisible();
   });
 
   it("opens a constellation coda as its selected story card", async () => {
@@ -348,13 +348,13 @@ describe("personal universe", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole("button", { name: "Go to Monopole" }));
+    await user.click(screen.getByRole("button", { name: "Go to Golem" }));
 
     expect(window.location.hash).toBe("#projects");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(
       screen.getByRole("region", { name: "Portfolio story" }),
-    ).toHaveAttribute("data-active-beat", "projects/monopole");
+    ).toHaveAttribute("data-active-beat", "projects/golem");
   });
 
   it("keeps one constellation stage while consecutive destinations pan", async () => {
@@ -400,11 +400,11 @@ describe("personal universe", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: "Open Projects with Monopole selected",
+        name: "Open Projects with Golem selected",
       }),
     );
 
-    expect(screen.getByRole("dialog", { name: "Monopole" })).toBeVisible();
+    expect(screen.getByRole("dialog", { name: "Golem" })).toBeVisible();
     expect(startViewTransition).not.toHaveBeenCalled();
   });
 
@@ -413,14 +413,14 @@ describe("personal universe", () => {
     render(<App />);
 
     const origin = screen.getByRole("button", {
-      name: "Open Projects with Monopole selected",
+      name: "Open Projects with Golem selected",
     });
     await user.click(origin);
     await user.click(screen.getByRole("button", { name: "Go to Intro" }));
 
     expect(
       screen.getByRole("button", {
-        name: "Open Projects with Monopole selected",
+        name: "Open Projects with Golem selected",
       }),
     ).toHaveFocus();
   });
@@ -440,7 +440,7 @@ describe("personal universe", () => {
     expect(heading).toHaveFocus();
     expect(
       screen.getAllByRole("button", { name: /^Explore (?!Projects$)/ }),
-    ).toHaveLength(6);
+    ).toHaveLength(9);
   });
 
   it("returns to the universe and restores constellation focus", async () => {
@@ -458,7 +458,7 @@ describe("personal universe", () => {
       screen.getByRole("button", { name: "Explore Projects" }),
     ).toHaveFocus();
     expect(
-      screen.queryByRole("button", { name: "Explore Monopole" }),
+      screen.queryByRole("button", { name: "Explore Golem" }),
     ).not.toBeInTheDocument();
   });
 
@@ -554,12 +554,12 @@ describe("personal universe", () => {
       screen.getByRole("button", { name: "Explore Projects" }),
     );
     const trigger = screen.getByRole("button", {
-      name: "Explore Monopole",
+      name: "Explore Golem",
     });
     await user.click(trigger);
 
-    expect(window.location.hash).toBe("#projects/monopole");
-    expect(screen.getByRole("dialog", { name: "Monopole" })).toBeVisible();
+    expect(window.location.hash).toBe("#projects/golem");
+    expect(screen.getByRole("dialog", { name: "Golem" })).toBeVisible();
 
     await user.keyboard("{Escape}");
     expect(window.location.hash).toBe("#projects");
@@ -575,6 +575,21 @@ describe("personal universe", () => {
     expect(
       screen.getByRole("region", { name: "Projects constellation" }),
     ).toBeVisible();
+  });
+
+  it("shows a project's extra links beside its source link", () => {
+    window.history.replaceState(null, "", "/#projects/ditto");
+    render(<App />);
+
+    const lens = within(screen.getByRole("dialog", { name: "Ditto" }));
+    expect(lens.getByRole("link", { name: /view source/i })).toHaveAttribute(
+      "href",
+      "https://github.com/mattliu-mygit/solid-ditto",
+    );
+    expect(lens.getByRole("link", { name: /npm/i })).toHaveAttribute(
+      "href",
+      "https://www.npmjs.com/package/solid-ditto",
+    );
   });
 
   it("returns invalid fragments to the universe", () => {

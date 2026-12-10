@@ -147,7 +147,7 @@ test("universe overview enters and leaves the Projects constellation", async ({
   ).toBeVisible();
   await expect(
     page.getByRole("button", {
-      name: "Open Projects with Monopole selected",
+      name: "Open Projects with Golem selected",
     }),
   ).toBeVisible();
 
@@ -185,7 +185,7 @@ test("universe overview enters and leaves the Projects constellation", async ({
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: /^Explore (?!Projects$)/ }),
-  ).toHaveCount(6);
+  ).toHaveCount(9);
   await page.locator(".constellation-view").evaluate((element) =>
     Promise.all(element.getAnimations().map((animation) => animation.finished)),
   );
@@ -213,12 +213,12 @@ test("a universe star zooms with its selection before opening a lens", async ({
 
   await page
     .getByRole("button", {
-      name: "Open Projects with Monopole selected",
+      name: "Open Projects with Golem selected",
     })
     .click();
 
-  await expect(page).toHaveURL(/#projects\/monopole$/);
-  await expect(page.getByRole("dialog", { name: "Monopole" })).toBeVisible();
+  await expect(page).toHaveURL(/#projects\/golem$/);
+  await expect(page.getByRole("dialog", { name: "Golem" })).toBeVisible();
 });
 
 test("constellation connections stay solid across camera levels", async ({
@@ -488,7 +488,7 @@ test("constellation luminance stays consistent while point size scales", async (
   const overviewPoint = page
     .locator(".constellation-map--projects.constellation-map--overview")
     .getByRole("button", {
-      name: "Open Projects with Monopole selected",
+      name: "Open Projects with Golem selected",
     })
     .locator(".constellation-star__point");
   const overviewButton = overviewPoint.locator("..");
@@ -524,7 +524,7 @@ test("constellation luminance stays consistent while point size scales", async (
   );
   const detailPoint = page
     .locator(".constellation-map--projects.constellation-map--detail")
-    .getByRole("button", { name: "Explore Monopole" })
+    .getByRole("button", { name: "Explore Golem" })
     .locator(".constellation-star__point");
   const detailButton = detailPoint.locator("..");
   const detailBox = await detailPoint.boundingBox();
@@ -936,8 +936,8 @@ test("wheel input drifts every sky view but yields to a project lens", async ({
   ).toHaveCount(0);
   expect(await dispatchWheel()).toBe(true);
 
-  await page.getByRole("button", { name: "Explore Monopole" }).click();
-  await expect(page.getByRole("dialog", { name: "Monopole" })).toBeVisible();
+  await page.getByRole("button", { name: "Explore Golem" }).click();
+  await expect(page.getByRole("dialog", { name: "Golem" })).toBeVisible();
   expect(await dispatchWheel()).toBe(false);
 
   await page.keyboard.press("Escape");
@@ -1421,7 +1421,7 @@ test("mobile overview and project labels remain inside the viewport", async ({
   const labels = page
     .locator('[data-testid="projects-constellation"]')
     .locator(".constellation-star__copy");
-  await expect(labels).toHaveCount(6);
+  await expect(labels).toHaveCount(9);
   const escaped: number[] = [];
   for (let index = 0; index < (await labels.count()); index += 1) {
     const box = await labels.nth(index).boundingBox();
@@ -1477,7 +1477,7 @@ test("discovery files expose the shared portfolio content", async ({
   const portfolio = await portfolioResponse.json();
   expect(portfolio.schemaVersion).toBe(1);
   expect(portfolio.path).toHaveLength(3);
-  expect(portfolio.projects).toHaveLength(5);
+  expect(portfolio.projects).toHaveLength(8);
   expect(portfolio.projects[0]).not.toHaveProperty("position");
 
   const llms = await (await request.get("/llms.txt")).text();

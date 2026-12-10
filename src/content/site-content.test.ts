@@ -102,7 +102,10 @@ describe("site content", () => {
 
   it("contains the selected projects and quotes in narrative order", () => {
     expect(siteContent.projects.map((project) => project.title)).toEqual([
-      "Monopole",
+      "Golem",
+      "Ditto",
+      "Prompting Time",
+      "Whooper",
       "Weave Agent Adapter",
       "LLM-as-a-Judge",
       "Model Customization Assistant",
@@ -129,7 +132,10 @@ describe("site content", () => {
         .filter(({ previewImage }) => previewImage)
         .map(({ slug }) => slug),
     ).toEqual([
-      "monopole",
+      "golem",
+      "ditto",
+      "prompting-time",
+      "whooper",
       "weave-agent-adapter",
       "model-customization-assistant",
       "ucredit",
@@ -223,7 +229,7 @@ describe("site content", () => {
     projects.push(structuredClone(projects[0]));
 
     expect(() => validateSiteContent(duplicateProject)).toThrow(
-      /duplicate project slug "monopole"/i,
+      /duplicate project slug "golem"/i,
     );
 
     const duplicateQuote = cloneContent();
@@ -253,6 +259,26 @@ describe("site content", () => {
 
     expect(() => validateSiteContent(invalid)).toThrow(
       /person\.links\[0\]\.url must be an absolute https url/i,
+    );
+  });
+
+  it("rejects insecure or unlabeled extra project links", () => {
+    const insecure = cloneContent();
+    const insecureProjects = insecure.projects as Array<Record<string, unknown>>;
+    insecureProjects[0].extraLinks = [
+      { label: "npm", url: "http://www.npmjs.com/package/solid-ditto" },
+    ];
+    expect(() => validateSiteContent(insecure)).toThrow(
+      /projects\[0\]\.extraLinks\[0\]\.url must be an absolute https url/i,
+    );
+
+    const unlabeled = cloneContent();
+    const unlabeledProjects = unlabeled.projects as Array<Record<string, unknown>>;
+    unlabeledProjects[0].extraLinks = [
+      { label: " ", url: "https://www.npmjs.com/package/solid-ditto" },
+    ];
+    expect(() => validateSiteContent(unlabeled)).toThrow(
+      /projects\[0\]\.extraLinks\[0\]\.label must be a non-empty string/i,
     );
   });
 
@@ -321,7 +347,10 @@ describe("site content", () => {
       siteContent.destinations.find(({ slug }) => slug === "projects")
         ?.connections,
     ).toEqual([
-      ["monopole", "weave-agent-adapter"],
+      ["golem", "ditto"],
+      ["ditto", "prompting-time"],
+      ["prompting-time", "whooper"],
+      ["whooper", "weave-agent-adapter"],
       ["weave-agent-adapter", "llm-as-a-judge"],
       ["llm-as-a-judge", "model-customization-assistant"],
       ["model-customization-assistant", "ucredit"],
@@ -363,20 +392,20 @@ describe("site content", () => {
     const projectsWithoutPreview = neither.projects as Array<
       Record<string, unknown>
     >;
-    delete projectsWithoutPreview[2].artifact;
+    delete projectsWithoutPreview[5].artifact;
 
     expect(() => validateSiteContent(neither)).toThrow(
-      /projects\[2\] must define exactly one of artifact or previewImage/i,
+      /projects\[5\] must define exactly one of artifact or previewImage/i,
     );
 
     const both = cloneContent();
     const projectsWithBoth = both.projects as Array<Record<string, unknown>>;
-    projectsWithBoth[2].previewImage = "/project-previews/judge.png";
-    projectsWithBoth[2].previewAlt = "Judge preview";
-    projectsWithBoth[2].previewSourceUrl = "https://example.com/judge";
+    projectsWithBoth[5].previewImage = "/project-previews/judge.png";
+    projectsWithBoth[5].previewAlt = "Judge preview";
+    projectsWithBoth[5].previewSourceUrl = "https://example.com/judge";
 
     expect(() => validateSiteContent(both)).toThrow(
-      /projects\[2\] must define exactly one of artifact or previewImage/i,
+      /projects\[5\] must define exactly one of artifact or previewImage/i,
     );
   });
 

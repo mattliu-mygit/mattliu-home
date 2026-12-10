@@ -8,14 +8,14 @@ afterEach(cleanup);
 
 describe("ArtifactPreview", () => {
   it("renders authentic imagery for image-backed projects", () => {
-    const project = projectBySlug("monopole");
-    if (!project) throw new Error("Missing Monopole project fixture");
+    const project = projectBySlug("golem");
+    if (!project) throw new Error("Missing Golem project fixture");
 
     render(<ArtifactPreview project={project} />);
 
     expect(
-      screen.getByRole("img", { name: /monopole evaluation dashboard/i }),
-    ).toHaveAttribute("src", "/project-previews/monopole.png");
+      screen.getByRole("img", { name: /golem hill-climb result/i }),
+    ).toHaveAttribute("src", "/project-previews/golem.jpg");
   });
 
   it("keeps the inline judge specimen as the sole generated preview", () => {

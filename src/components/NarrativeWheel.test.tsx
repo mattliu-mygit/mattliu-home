@@ -109,9 +109,9 @@ describe("NarrativeWheel", () => {
     const onActivate = vi.fn();
     renderWheel({ activeId: "projects/ucredit", onActivate });
 
-    await user.click(screen.getByRole("button", { name: "Open Monopole" }));
+    await user.click(screen.getByRole("button", { name: "Open Golem" }));
     expect(onActivate).toHaveBeenCalledWith(
-      expect.objectContaining({ id: "projects/monopole", kind: "project" }),
+      expect.objectContaining({ id: "projects/golem", kind: "project" }),
     );
   });
 

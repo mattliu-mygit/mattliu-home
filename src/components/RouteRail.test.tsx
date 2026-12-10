@@ -49,9 +49,9 @@ describe("RouteRail", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: "Go to Monopole" }));
+    await user.click(screen.getByRole("button", { name: "Go to Golem" }));
     expect(onSelect).toHaveBeenCalledWith(
-      expect.objectContaining({ id: "projects/monopole" }),
+      expect.objectContaining({ id: "projects/golem" }),
     );
   });
 

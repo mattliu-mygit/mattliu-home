@@ -10,7 +10,7 @@ import { createStoryBeats, type StoryBeat } from "./story-navigation";
 const storyBeats = createStoryBeats(siteContent);
 const projectBeat = storyBeats.find(
   (beat): beat is Extract<StoryBeat, { kind: "project" }> =>
-    beat.kind === "project" && beat.itemSlug === "monopole",
+    beat.kind === "project" && beat.itemSlug === "golem",
 );
 const builderBeat = storyBeats.find(
   (beat): beat is Extract<StoryBeat, { kind: "coda" }> =>
@@ -128,12 +128,12 @@ describe("portfolio state", () => {
       portfolioReducer(initial, {
         type: "select-item",
         view: "projects",
-        itemSlug: "monopole",
+        itemSlug: "golem",
       }),
     ).toMatchObject({
-      location: { view: "projects", projectSlug: "monopole" },
-      activeStoryId: "projects/monopole",
-      selections: { projects: "monopole" },
+      location: { view: "projects", projectSlug: "golem" },
+      activeStoryId: "projects/golem",
+      selections: { projects: "golem" },
     });
   });
 
@@ -143,7 +143,7 @@ describe("portfolio state", () => {
       {
         type: "select-item",
         view: "projects",
-        itemSlug: "monopole",
+        itemSlug: "golem",
       },
     );
 
@@ -151,7 +151,7 @@ describe("portfolio state", () => {
       portfolioReducer(openedProject, { type: "close-project" }),
     ).toEqual({
       location: { view: "projects" },
-      activeStoryId: "projects/monopole",
+      activeStoryId: "projects/golem",
       selections: openedProject.selections,
     });
   });
