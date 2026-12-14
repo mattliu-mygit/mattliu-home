@@ -10,6 +10,7 @@ import { CelestialScene } from "./CelestialScene";
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 const touchEvent = (type: string, clientY: number) => {
@@ -28,9 +29,7 @@ describe("CelestialScene motion ownership", () => {
     const fillStyles: string[] = [];
     const shadowBlurs: number[] = [];
     const requestFrame = vi.spyOn(window, "requestAnimationFrame");
-    vi.spyOn(window, "matchMedia").mockReturnValue({
-      matches: true,
-    } as MediaQueryList);
+    vi.stubGlobal("matchMedia", () => ({ matches: true }) as MediaQueryList);
     const context = {
       arc,
       beginPath: vi.fn(),
@@ -152,9 +151,7 @@ describe("CelestialScene motion ownership", () => {
         compositeOperations.push(value);
       },
     } as unknown as CanvasRenderingContext2D;
-    vi.spyOn(window, "matchMedia").mockReturnValue({
-      matches: true,
-    } as MediaQueryList);
+    vi.stubGlobal("matchMedia", () => ({ matches: true }) as MediaQueryList);
     const getContext = vi
       .spyOn(HTMLCanvasElement.prototype, "getContext")
       .mockImplementation((type) => (type === "2d" ? context : null));
